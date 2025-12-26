@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
 import { Navbar } from '@/components/navbar'
 import { SocialLinks } from '@/components/social-links'
@@ -11,6 +12,7 @@ import { motion } from 'framer-motion'
 import { ParticleBackground } from '@/components/particle-background'
 
 export default function HomePage() {
+  const { data: session } = useSession()
   return (
     <>
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
@@ -82,13 +84,15 @@ export default function HomePage() {
                   </Button>
                 </motion.div>
               </Link>
-              <Link href="/auth/signin">
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto border-gold-500/50 hover:border-gold-500 hover:bg-gold-500/10 transition-all">
-                    Sign In
-                  </Button>
-                </motion.div>
-              </Link>
+              {!session && (
+                <Link href="/auth/signin">
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Button variant="outline" size="lg" className="w-full sm:w-auto border-gold-500/50 hover:border-gold-500 hover:bg-gold-500/10 transition-all">
+                      Sign In
+                    </Button>
+                  </motion.div>
+                </Link>
+              )}
             </motion.div>
           </motion.div>
         </div>

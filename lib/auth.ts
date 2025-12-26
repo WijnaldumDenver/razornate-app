@@ -22,21 +22,8 @@ export const authOptions: NextAuthOptions = {
         })
 
         if (!user) {
-          // For demo: create user if doesn't exist
-          const newUser = await prisma.user.create({
-            data: {
-              email: credentials.email,
-              name: credentials.email.split('@')[0],
-              role: 'CLIENT',
-            }
-          })
-          return {
-            id: newUser.id,
-            email: newUser.email,
-            name: newUser.name,
-            image: newUser.image,
-            role: newUser.role,
-          }
+          // User must sign up first before they can sign in
+          return null
         }
 
         // For demo purposes - accept any password
